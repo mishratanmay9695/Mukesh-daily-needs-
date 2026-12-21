@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mukesh Daily Needs - किराना, नमकीन, बेकरी और रोजमर्रा की जरूरतों का सामान उचित मूल्य पर।">
+<title>Mukesh Daily Needs</title>
+<style>
+:root{--orange:#f47721;--orange2:#ffad62;--ink:#252525;--muted:#68717d;--cream:#fff8f1;--line:#f0e3d7;--green:#16834a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+.top{background:#20242b;color:#fff;padding:9px 5%;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000c}
+.head{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:210px;text-decoration:none;color:inherit}.logo{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,var(--orange),#ffb15b);display:grid;place-items:center;color:white;font-size:25px;font-weight:900;box-shadow:0 5px 12px #f4772140}
+.brand b{font-size:20px;display:block}.brand small{color:var(--muted);font-size:11px;letter-spacing:.6px}
+.search{display:flex;max-width:440px;flex:1;background:#f5f6f7;border:1px solid #e8e8e8;border-radius:30px;overflow:hidden}
+.search input{border:0;background:transparent;padding:13px 17px;outline:none;flex:1;min-width:0;font-size:14px}.search button{border:0;background:var(--orange);color:#fff;padding:0 19px;font-weight:bold;cursor:pointer}
+.call{background:var(--green);color:white;padding:12px 16px;border-radius:25px;font-weight:bold;font-size:13px;white-space:nowrap;text-decoration:none}
+nav{border-top:1px solid #f1f1f1}.navin{max-width:1180px;margin:auto;padding:0 20px;display:flex;gap:7px;overflow:auto}
+nav button{border:0;background:white;padding:13px 15px;font-size:14px;white-space:nowrap;color:#454545;cursor:pointer}
+nav button.active,nav button:hover{color:var(--orange);font-weight:bold;border-bottom:2px solid var(--orange)}
+main{max-width:1180px;margin:auto;padding:25px 20px 55px}
+.view{display:none}.view.active{display:block}
+.hero{background:linear-gradient(115deg,#fff0e2,#fffaf5 60%,#ffe2c6);border-radius:22px;padding:42px 38px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{color:#d85f0d;font-weight:bold;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:12px 0}.hero p{color:#5d626b;line-height:1.7;max-width:610px}
+.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 12px 10px #d69b6b55)}
+.btn{display:inline-block;background:var(--orange);color:#fff;padding:13px 20px;border-radius:25px;font-weight:bold;margin:8px 8px 0 0;border:0;cursor:pointer;text-decoration:none}.btn.secondary{background:#252a31}.btn.green{background:var(--green)}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 16px}.section-title h2{margin:0;font-size:25px}.section-title p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{border:1px solid var(--line);border-radius:16px;padding:17px;background:#fff;transition:.2s}
+.icon{height:82px;background:var(--cream);border-radius:12px;display:grid;place-items:center;font-size:42px;margin-bottom:13px}
+.card h3{margin:4px 0 7px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.tag{display:inline-block;margin-top:12px;background:#fff0e4;color:#c65b12;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.banner{margin-top:28px;background:#20242b;color:white;border-radius:18px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:20px}.banner h2{margin:0 0 7px}.banner p{margin:0;color:#d5d8dc;line-height:1.5}
+.pagehead{background:var(--cream);padding:28px;border-radius:18px;margin-bottom:25px}.pagehead h1{font-size:32px;margin:0 0 8px}.pagehead p{color:var(--muted);margin:0;line-height:1.6}
+.brandlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.brandlist span{border:1px solid #f1dfcf;background:white;border-radius:20px;padding:8px 12px;font-size:12px;color:#565656}
+.service{display:flex;gap:15px;align-items:center}.service .icon{width:76px;height:76px;flex:0 0 76px;margin:0}
+footer{background:#20242b;color:#fff;padding:30px 20px}.foot{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.foot p,.foot a{color:#cbd0d5;font-size:13px;line-height:1.7}.foot h3{margin-top:0}.copyright{max-width:1180px;margin:22px auto 0;border-top:1px solid #41464e;padding-top:15px;color:#aeb5bd;font-size:12px}
+.notice{background:#fff7e8;border:1px solid #f2d5a8;padding:13px 15px;border-radius:12px;color:#78501d;font-size:13px;line-height:1.6;margin-top:20px}
+.contactbox{background:#f7faf8;border:1px solid #d9eee1;padding:20px;border-radius:16px;margin-top:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:30px 24px}.hero-art{font-size:75px}.grid{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+@media(max-width:460px){.top{font-size:11px}.brand b{font-size:17px}.call{padding:10px 12px;font-size:12px}.grid{gap:10px}.card{padding:12px}.card h3{font-size:14px}.icon{height:68px}.banner{display:block}.foot{grid-template-columns:1fr}.foot>div:first-child{grid-column:auto}.hero{padding:25px 18px}}
+</style>
+</head>
+<body>
+<div class="top"><span>🛒 रोज़मर्रा की जरूरतों का भरोसेमंद ठिकाना</span><span>उचित मूल्य • अच्छी सेवा • आपकी अपनी दुकान</span></div>
+<header>
+ <div class="head">
+  <a class="brand" href="#" onclick="showPage('home');return false"><span class="logo">M</span><span><b>Mukesh Daily Needs</b><small>EVERYDAY ESSENTIALS STORE</small></span></a>
+  <form class="search" onsubmit="return doSearch(event)"><input id="siteSearch" type="search" placeholder="सामान खोजें... जैसे बिस्कुट, साबुन"><button type="submit">खोजें</button></form>
+  <a class="call" href="tel:9026007368">☎ कॉल करें</a>
+ </div>
+ <nav><div class="navin">
+  <button class="active" data-page="home" onclick="showPage('home')">होम</button>
+  <button data-page="kirana" onclick="showPage('kirana')">किराना सामान</button>
+  <button data-page="snacks" onclick="showPage('snacks')">नमकीन व मिठाई</button>
+  <button data-page="services" onclick="showPage('services')">अन्य सेवाएँ</button>
+ </div></nav>
+</header>
+<main>
+<section id="home" class="view active">
+ <section class="hero"><div><div class="eyebrow">आपकी अपनी रोज़मर्रा की दुकान</div><h1>हर जरूरत का सामान,<br>अब एक ही जगह!</h1><p>Mukesh Daily Needs पर पाएं किराना, वॉशिंग पाउडर, नमकीन, बिस्कुट, ब्रेड, क्रीम रोल, चॉकलेट, टॉफी और रोजमर्रा की कई जरूरी चीजें—उचित मूल्य पर। साथ में फोटो कॉपी और मोबाइल रिचार्ज की सुविधा भी।</p><button class="btn" onclick="showPage('kirana')">सामान देखें</button><a class="btn green" target="_blank" href="https://wa.me/919026007368?text=Namaste%20Mukesh%20Daily%20Needs%2C%20mujhe%20samaan%20ki%20jankari%20chahiye.">WhatsApp संपर्क</a></div><div class="hero-art">🛒🥫🍪</div></section>
+ <div class="section-title"><div><h2>हमारी प्रमुख श्रेणियाँ</h2><p>आपकी जरूरत के अनुसार कई तरह के उत्पाद</p></div></div>
+ <div class="grid">
+  <div class="card" onclick="showPage('kirana')"><div class="icon">🧼</div><h3>किराना व घरेलू सामान</h3><p>आटा, चावल, दाल, तेल, साबुन, डिटर्जेंट और बहुत कुछ।</p><span class="tag">सामान देखें →</span></div>
+  <div class="card" onclick="showPage('snacks')"><div class="icon">🍿</div><h3>नमकीन व स्नैक्स</h3><p>हल्दीराम, बिस्कुट, चिप्स, चॉकलेट, टॉफी आदि।</p><span class="tag">सामान देखें →</span></div>
+  <div class="card" onclick="showPage('snacks')"><div class="icon">🍞</div><h3>बेकरी व ब्रेड</h3><p>ब्रेड, क्रीम रोल और अन्य बेकरी आइटम।</p><span class="tag">सामान देखें →</span></div>
+  <div class="card" onclick="showPage('services')"><div class="icon">📱</div><h3>दुकान की सेवाएँ</h3><p>फोटो कॉपी, मोबाइल रिचार्ज और अन्य सुविधाएँ।</p><span class="tag">सेवाएँ देखें →</span></div>
+ </div>
+ <section class="banner"><div><h2>सामान की जानकारी चाहिए?</h2><p>हमें WhatsApp करें या सीधे कॉल करें।</p></div><div><a class="btn green" target="_blank" href="https://wa.me/919026007368">WhatsApp करें</a><a class="btn" href="tel:9026007368">Call 9026007368</a></div></section>
+ <div class="section-title"><div><h2>हमारी खासियत</h2><p>आपकी सुविधा और संतुष्टि हमारी प्राथमिकता है।</p></div></div>
+ <div class="grid">
+  <div class="card"><div class="icon">💰</div><h3>उचित मूल्य</h3><p>रोजमर्रा के सामान पर उचित और वाजिब दाम।</p></div>
+  <div class="card"><div class="icon">🧺</div><h3>कई विकल्प</h3><p>घर और परिवार की जरूरतों का विविध सामान।</p></div>
+  <div class="card"><div class="icon">🤝</div><h3>अच्छा व्यवहार</h3><p>ग्राहकों के साथ सम्मान और सहयोग का व्यवहार।</p></div>
+  <div class="card"><div class="icon">⚡</div><h3>सुविधाजनक सेवा</h3><p>कॉल और WhatsApp से जानकारी आसानी से लें।</p></div>
+ </div>
+</section>
+
+<section id="kirana" class="view">
+ <section class="pagehead"><div class="eyebrow">दैनिक जरूरतों का सामान</div><h1>किराना व घरेलू सामान</h1><p>रसोई, घर और सफाई से जुड़ी जरूरतों के लिए कई लोकप्रिय ब्रांड और रोजमर्रा के उत्पाद उपलब्ध। सही कीमत और उपलब्धता के लिए दुकान पर संपर्क करें।</p></section>
+ <div class="grid">
+  <div class="card"><div class="icon">🌾</div><h3>आटा, चावल व अनाज</h3><p>गेहूँ का आटा, चावल, सूजी, मैदा, बेसन, दलिया और पोहा।</p><span class="tag">राशन</span></div>
+  <div class="card"><div class="icon">🫘</div><h3>दालें व मसाले</h3><p>अरहर, मूंग, मसूर, चना दाल; हल्दी, मिर्च, धनिया, जीरा।</p><span class="tag">राशन</span></div>
+  <div class="card"><div class="icon">🛢️</div><h3>तेल व अन्य सामग्री</h3><p>खाने का तेल, घी, नमक, चीनी, गुड़ और सिरका।</p><span class="tag">रसोई</span></div>
+  <div class="card"><div class="icon">🧼</div><h3>वॉशिंग पाउडर</h3><p>Surf Excel, Rin, Wheel, Ghadi और अन्य डिटर्जेंट विकल्प।</p><span class="tag">सफाई</span></div>
+  <div class="card"><div class="icon">🧽</div><h3>साबुन व सफाई</h3><p>Vim, Harpic, Lizol, साबुन, बर्तन धोने की टिकिया और फिनाइल।</p><span class="tag">घरेलू उपयोग</span></div>
+  <div class="card"><div class="icon">🪥</div><h3>पर्सनल केयर</h3><p>Colgate, Pepsodent, Closeup, Lifebuoy, Lux, Dettol और शैम्पू।</p><span class="tag">दैनिक उपयोग</span></div>
+  <div class="card"><div class="icon">🥛</div><h3>डेयरी व पेय</h3><p>Amul, Mother Dairy के चुनिंदा उत्पाद, चायपत्ती, कॉफी और पेय।</p><span class="tag">खाद्य सामग्री</span></div>
+  <div class="card"><div class="icon">🧴</div><h3>अन्य घरेलू सामान</h3><p>टिश्यू, माचिस, अगरबत्ती, बैटरी, कंघी, टूथब्रश और उपयोगी सामान।</p><span class="tag">और भी बहुत कुछ</span></div>
+ </div>
+ <div class="section-title"><div><h2>लोकप्रिय ब्रांड</h2><p>स्थानीय दुकानों में आम तौर पर मिलने वाले कुछ जाने-पहचाने ब्रांड</p></div></div>
+ <div class="brandlist"><span>Surf Excel</span><span>Rin</span><span>Wheel</span><span>Ghadi</span><span>Vim</span><span>Harpic</span><span>Lizol</span><span>Dettol</span><span>Lifebuoy</span><span>Lux</span><span>Colgate</span><span>Pepsodent</span><span>Closeup</span><span>Clinic Plus</span><span>Head & Shoulders</span><span>Tata Salt</span><span>Aashirvaad</span><span>Fortune</span><span>MDH</span><span>Everest</span></div>
+ <div class="banner"><div><h2>किसी खास सामान की जरूरत है?</h2><p>उपलब्धता और आज की कीमत पूछने के लिए संदेश भेजें।</p></div><a class="btn green" target="_blank" href="https://wa.me/919026007368?text=Namaste%2C%20mujhe%20kirana%20samaan%20ki%20jankari%20chahiye.">WhatsApp पर पूछें</a></div>
+</section>
+
+<section id="snacks" class="view">
+ <section class="pagehead"><div class="eyebrow">स्वाद और ताजगी</div><h1>नमकीन, बिस्कुट, बेकरी व मिठास</h1><p>चाय के साथ खाने के लिए बिस्कुट, नमकीन, ब्रेड, क्रीम रोल, चॉकलेट, टॉफी और बच्चों के पसंदीदा स्नैक्स।</p></section>
+ <div class="grid">
+  <div class="card"><div class="icon">🥨</div><h3>हल्दीराम नमकीन</h3><p>भुजिया, आलू भुजिया, नमकीन मिक्सचर, मूंग दाल और अन्य पैक्ड स्नैक्स।</p><span class="tag">Haldiram's</span></div>
+  <div class="card"><div class="icon">🍪</div><h3>बिस्कुट</h3><p>Parle-G, Good Day, Marie Gold, 50-50, Hide & Seek, Bourbon, Oreo आदि।</p><span class="tag">कई वैरायटी</span></div>
+  <div class="card"><div class="icon">🍞</div><h3>ब्रेड</h3><p>सफेद ब्रेड, ब्राउन ब्रेड और उपलब्धता के अनुसार अन्य ब्रेड विकल्प।</p><span class="tag">बेकरी</span></div>
+  <div class="card"><div class="icon">🥐</div><h3>क्रीम रोल व बेकरी</h3><p>क्रीम रोल, केक, रस्क और अन्य पैक्ड बेकरी आइटम।</p><span class="tag">स्टॉक उपलब्धता अनुसार</span></div>
+  <div class="card"><div class="icon">🍫</div><h3>चॉकलेट</h3><p>Cadbury, Dairy Milk, Munch, KitKat, 5 Star और अन्य चॉकलेट।</p><span class="tag">मीठा ब्रेक</span></div>
+  <div class="card"><div class="icon">🍬</div><h3>टॉफी व कैंडी</h3><p>Pulse, Alpenliebe, Eclairs, Melody, Kismi और अन्य टॉफियाँ।</p><span class="tag">छोटे पैक भी</span></div>
+  <div class="card"><div class="icon">🥔</div><h3>चिप्स व कुरकुरे</h3><p>Lay's, Kurkure, Bingo!, Balaji, Uncle Chipps और अन्य स्नैक्स।</p><span class="tag">स्नैक्स</span></div>
+  <div class="card"><div class="icon">🥜</div><h3>अन्य नमकीन</h3><p>भुजिया, मूंगफली, दालमोठ, चना जोर और पैक्ड नमकीन विकल्प।</p><span class="tag">नमकीन</span></div>
+ </div>
+ <div class="section-title"><div><h2>जाने-पहचाने ब्रांड</h2><p>उपलब्धता दुकान के स्टॉक पर निर्भर करेगी</p></div></div>
+ <div class="brandlist"><span>Haldiram's</span><span>Parle</span><span>Britannia</span><span>Sunfeast</span><span>ITC</span><span>Cadbury</span><span>Nestlé</span><span>Amul</span><span>Balaji</span><span>Bikaji</span><span>Lay's</span><span>Kurkure</span><span>Bingo!</span><span>Oreo</span><span>Unibic</span><span>Priyagold</span></div>
+ <div class="banner"><div><h2>अपनी पसंद का स्नैक पूछें</h2><p>किसी ब्रांड या पैक के लिए WhatsApp पर जानकारी लें।</p></div><a class="btn green" target="_blank" href="https://wa.me/919026007368?text=Namaste%2C%20mujhe%20snacks%20aur%20bakery%20items%20ki%20jankari%20chahiye.">WhatsApp करें</a></div>
+</section>
+
+<section id="services" class="view">
+ <section class="pagehead"><div class="eyebrow">एक ही जगह कई सुविधाएँ</div><h1>दुकान की अन्य सेवाएँ</h1><p>किराना और रोजमर्रा के सामान के साथ आपकी छोटी-बड़ी जरूरतों के लिए सुविधाजनक सेवाएँ भी।</p></section>
+ <div class="grid">
+  <div class="card service"><div class="icon">📄</div><div><h3>फोटो कॉपी</h3><p>जरूरी दस्तावेजों की फोटोकॉपी की सुविधा।</p><span class="tag">Photocopy</span></div></div>
+  <div class="card service"><div class="icon">📱</div><div><h3>मोबाइल रिचार्ज</h3><p>मोबाइल रिचार्ज की सुविधा—ऑपरेटर और प्लान की उपलब्धता पूछें।</p><span class="tag">Recharge</span></div></div>
+  <div class="card service"><div class="icon">🛍️</div><div><h3>दैनिक जरूरतों का सामान</h3><p>घर और दुकान के उपयोग का कई तरह का सामान्य सामान।</p><span class="tag">Daily Needs</span></div></div>
+  <div class="card service"><div class="icon">💬</div><div><h3>WhatsApp सहायता</h3><p>सामान की उपलब्धता और कीमत की जानकारी WhatsApp पर लें।</p><span class="tag">Online Contact</span></div></div>
+ </div>
+ <div class="section-title"><div><h2>हमारी दुकान की तारीफ में</h2><p>आपके भरोसे और संतुष्टि के लिए हमारा प्रयास</p></div></div>
+ <div class="grid">
+  <div class="card"><div class="icon">⭐</div><h3>उचित दाम का भरोसा</h3><p>हमारा प्रयास है कि रोजमर्रा की जरूरतों का सामान उचित और वाजिब मूल्य पर मिले।</p></div>
+  <div class="card"><div class="icon">🤝</div><h3>ग्राहक पहले</h3><p>हर ग्राहक के साथ विनम्र व्यवहार और जरूरत के अनुसार सहयोग।</p></div>
+  <div class="card"><div class="icon">🧾</div><h3>कई चीजें, एक दुकान</h3><p>किराना, स्नैक्स, बेकरी, फोटो कॉपी और रिचार्ज जैसी सुविधाएँ एक ही जगह।</p></div>
+  <div class="card"><div class="icon">❤️</div><h3>स्थानीय भरोसा</h3><p>आपकी अपनी दुकान—आपकी रोजमर्रा की जरूरतों को आसान बनाने की कोशिश।</p></div>
+ </div>
+ <div class="contactbox"><h2>संपर्क करें: Mukesh Daily Needs</h2><p>📞 <strong>9026007368</strong> — कॉल और WhatsApp</p><a class="btn green" target="_blank" href="https://wa.me/919026007368">WhatsApp संदेश भेजें</a><a class="btn" href="tel:9026007368">अभी कॉल करें</a></div>
+ <div class="notice"><strong>ऑनलाइन सुविधा की जानकारी:</strong> इस एक-फाइल वेबसाइट में कैटलॉग, पेज बदलना, सामान खोजना और WhatsApp से पूछताछ/ऑर्डर संदेश तैयार करना काम करता है। असली ऑनलाइन पेमेंट, लाइव स्टॉक और ऑर्डर का सुरक्षित रिकॉर्ड रखने के लिए अलग सर्वर/डेटाबेस और पेमेंट गेटवे जोड़ना जरूरी होगा। बिना खाते की API keys और दुकान के वास्तविक स्टॉक/दाम के ये सुविधाएँ सुरक्षित रूप से चालू नहीं की जा सकतीं।</div>
+</section>
+</main>
+<footer><div class="foot">
+ <div><h3>Mukesh Daily Needs</h3><p>आपकी रोज़मर्रा की जरूरतों के लिए एक ही जगह। किराना, स्नैक्स, बेकरी आइटम और जरूरी सेवाएँ—उचित मूल्य और अच्छे व्यवहार के साथ।</p></div>
+ <div><h3>त्वरित लिंक</h3><p><a href="#" onclick="showPage('home');return false">होम</a><br><a href="#" onclick="showPage('kirana');return false">किराना सामान</a><br><a href="#" onclick="showPage('snacks');return false">नमकीन व स्नैक्स</a><br><a href="#" onclick="showPage('services');return false">अन्य सेवाएँ</a></p></div>
+ <div><h3>संपर्क करें</h3><p>📞 9026007368<br>WhatsApp और Call उपलब्ध<br><a href="tel:9026007368">अभी कॉल करें</a><br><a href="https://wa.me/919026007368" target="_blank">WhatsApp पर संदेश भेजें</a></p></div>
+</div><div class="copyright">© 2026 Mukesh Daily Needs. सभी अधिकार सुरक्षित।<br>नोट: सामान की उपलब्धता और कीमत दुकान पर पुष्टि करें।</div></footer>
+<script>
+function showPage(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ const page=document.getElementById(id); if(page)page.classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function doSearch(e){
+ e.preventDefault();
+ const q=(document.getElementById('siteSearch').value||'').trim().toLowerCase();
+ if(!q){document.getElementById('siteSearch').focus();return false;}
+ if(['बिस्कुट','ब्रेड','चॉकलेट','टॉफी','नमकीन','क्रीम रोल','हल्दीराम','चिप्स','parle','britannia','cadbury','haldiram'].some(x=>q.includes(x)))showPage('snacks');
+ else if(['साबुन','आटा','चावल','दाल','तेल','वॉशिंग','पाउडर','किराना','राशन','surf','rin','ghadi'].some(x=>q.includes(x)))showPage('kirana');
+ else if(['रिचार्ज','फोटो','कॉपी','सेवा'].some(x=>q.includes(x)))showPage('services');
+ else {
+   window.open('https://wa.me/919026007368?text='+encodeURIComponent('Namaste Mukesh Daily Needs, mujhe '+q+' ki availability aur price janni hai.'),'_blank');
+   return false;
+ }
+ const target=document.querySelector('#'+(document.querySelector('.view.active').id));
+ const notice=document.createElement('div');notice.className='notice';notice.textContent='आपने "'+q+'" खोजा है। इस श्रेणी में सामान देखें या उपलब्धता के लिए WhatsApp करें।';
+ target.prepend(notice);
+ return false;
+}
+</script>
+</body></html>
